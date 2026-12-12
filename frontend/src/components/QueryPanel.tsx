@@ -3,19 +3,33 @@
 import { useState } from "react";
 import type { SystemInfo } from "@/lib/types";
 
+// Each of these has a matching entry in public/examples.json, captured from a
+// real answer -- clicking one shows that exact result instantly, no network
+// call. Typing anything else (including editing one of these afterward)
+// always goes through the real API as normal.
 const EXAMPLES = [
   {
     label: "Single figure",
     question: "What was 3M's accounts payable for FY2018? (in USD millions)",
   },
   {
-    label: "Two similar figures",
+    label: "Metric collision",
     question:
-      "What were 3M's accounts payable and accounts receivable for FY2018? Report both figures separately. (in USD millions)",
+      "What were 3M's net income and total revenue for FY2022? Report both figures separately. (in USD millions)",
+  },
+  {
+    label: "Entity collision",
+    question:
+      "What was Activision Blizzard's net income for FY2019, and what was Best Buy's net income for FY2019? Report both figures separately. (in USD millions)",
+  },
+  {
+    label: "Temporal collision",
+    question:
+      "What were 3M's net income in FY2018 and FY2022? Report both figures separately. (in USD millions)",
   },
   {
     label: "Not in the filings",
-    question: "What was Costco's total revenue for FY2021?",
+    question: "What was Apple's total revenue for FY2021?",
   },
 ];
 
@@ -24,9 +38,10 @@ interface Props {
   busy: boolean;
   disabled: boolean;
   onAsk: (question: string) => void;
+  onTryExample: (question: string) => void;
 }
 
-export function QueryPanel({ info, busy, disabled, onAsk }: Props) {
+export function QueryPanel({ info, busy, disabled, onAsk, onTryExample }: Props) {
   const [question, setQuestion] = useState("");
   const trimmed = question.trim();
   const canSubmit = trimmed.length >= 3 && !busy && !disabled;
@@ -82,7 +97,10 @@ export function QueryPanel({ info, busy, disabled, onAsk }: Props) {
               <button
                 type="button"
                 disabled={busy}
-                onClick={() => setQuestion(ex.question)}
+                onClick={() => {
+                  setQuestion(ex.question);
+                  onTryExample(ex.question);
+                }}
                 className="w-full rounded-lg border border-line px-3 py-2 text-left transition-colors hover:border-brand hover:bg-brand-soft disabled:opacity-50"
               >
                 <span className="block text-xs font-medium text-brand">{ex.label}</span>

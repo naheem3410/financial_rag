@@ -26,15 +26,21 @@ export function AnswerView({ data }: { data: AskResponse }) {
 
 function AnswerCard({ data }: { data: AskResponse }) {
   const answered = data.status === "answered";
+  const confidencePct = Math.round(data.confidence_score * 100);
   return (
     <article className="overflow-hidden rounded-xl border border-line bg-surface">
       <div
-        className={`flex items-center gap-2 px-5 py-2.5 text-sm font-semibold ${
+        className={`flex items-center justify-between gap-2 px-5 py-2.5 text-sm font-semibold ${
           answered ? "bg-ok-soft text-ok" : "bg-warn-soft text-warn"
         }`}
       >
-        {answered ? <CheckIcon /> : <PauseIcon />}
-        {answered ? "Verified answer" : "HaqqAI declined to answer"}
+        <span className="flex items-center gap-2">
+          {answered ? <CheckIcon /> : <PauseIcon />}
+          {answered ? "Verified answer" : "HaqqAI declined to answer"}
+        </span>
+        <span className="rounded-full bg-black/5 px-2.5 py-0.5 text-xs font-medium tabular-nums dark:bg-white/10">
+          Confidence score: {confidencePct}%
+        </span>
       </div>
       <div className="p-5">
         <p className="text-xs font-medium uppercase tracking-wide text-muted">Question</p>

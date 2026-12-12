@@ -1,0 +1,436 @@
+{
+  "What was 3M's accounts payable for FY2018? (in USD millions)": {
+    "question": "What was 3M's accounts payable for FY2018? (in USD millions)",
+    "status": "answered",
+    "answer_text": "3M Company accounts payable (FY2018): 2,266 million",
+    "abstention_message": "",
+    "answers": [
+      {
+        "metric": "accounts payable",
+        "value": "2,266",
+        "unit": "million"
+      }
+    ],
+    "citations": [
+      {
+        "proposition_id": "p_944ddac15b19",
+        "source_uri": "3M_2018_10K",
+        "filing_type": "10-K",
+        "filing_date": "2018-12-31",
+        "page_index": 57,
+        "page_number": 58,
+        "evidence": "3M Company had accounts payable of 2,266 million at December 31, 2018."
+      }
+    ],
+    "verification": {
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "3M Company accounts payable (FY2018): 2,266 million",
+          "is_numeric": true,
+          "verdict": "match"
+        }
+      ],
+      "verified_count": 1,
+      "total_count": 1,
+      "score": 1.0
+    },
+    "confidence_score": 1.0,
+    "pipeline": {
+      "name": "c4_full",
+      "sub_query_count": 1,
+      "fact_count": 1,
+      "latency_ms": 13323,
+      "models": {
+        "query_splitter": "gpt-4.1-mini-2025-04-14",
+        "fff_rewriter": "gpt-4.1-mini-2025-04-14",
+        "generator": "gpt-4.1-mini-2025-04-14",
+        "cove_verification": "gpt-4.1-mini-2025-04-14"
+      }
+    },
+    "how_it_happened": {
+      "road": "straight",
+      "reason": "no split or step-dependency signal found",
+      "question_understood": "What was 3M's accounts payable for FY2018? (in USD millions)",
+      "pieces": [
+        "What was 3M Company's accounts payable for FY2018?"
+      ],
+      "retry_attempted": true,
+      "retry_names_tried": [
+        "3M's",
+        "3M"
+      ],
+      "several_versions_note": null,
+      "steps": [],
+      "checked_against_original_question": true,
+      "summary": "Answered straight: one plain question, no split needed."
+    }
+  },
+  "What were 3M's net income and total revenue for FY2022? Report both figures separately. (in USD millions)": {
+    "question": "What were 3M's net income and total revenue for FY2022? Report both figures separately. (in USD millions)",
+    "status": "answered",
+    "answer_text": "3M Company net income (FY2022): $5,777 million USD\n3M Company total revenue (FY2022): $34,229 million USD",
+    "abstention_message": "",
+    "answers": [
+      {
+        "metric": "net income attributable to 3M",
+        "value": "$5,777 million",
+        "unit": "USD"
+      },
+      {
+        "metric": "total revenue",
+        "value": "$34,229 million",
+        "unit": "USD"
+      }
+    ],
+    "citations": [
+      {
+        "proposition_id": "p_832b5576fa16",
+        "source_uri": "3M_2022_10K",
+        "filing_type": "10-K",
+        "filing_date": "2022-12-31",
+        "page_index": 40,
+        "page_number": 41,
+        "evidence": "3M Company had net income attributable to 3M of $5,777 million for the year ended December 31, 2022."
+      },
+      {
+        "proposition_id": "p_76f1c31c6a96",
+        "source_uri": "3M_2022_10K",
+        "filing_type": "10-K",
+        "filing_date": "2022-12-31",
+        "page_index": 24,
+        "page_number": 25,
+        "evidence": "3M Company had total net sales of $34,229 million worldwide for the year ended December 31, 2022."
+      }
+    ],
+    "verification": {
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "3M Company net income (FY2022): $5,777 million USD",
+          "is_numeric": true,
+          "verdict": "match"
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "3M Company total revenue (FY2022): $34,229 million USD",
+          "is_numeric": true,
+          "verdict": "match"
+        }
+      ],
+      "verified_count": 2,
+      "total_count": 2,
+      "score": 1.0
+    },
+    "confidence_score": 1.0,
+    "pipeline": {
+      "name": "c4_full",
+      "sub_query_count": 2,
+      "fact_count": 2,
+      "latency_ms": 12708,
+      "models": {
+        "query_splitter": "gpt-4.1-mini-2025-04-14",
+        "fff_rewriter": "gpt-4.1-mini-2025-04-14",
+        "generator": "gpt-4.1-mini-2025-04-14",
+        "cove_verification": "gpt-4.1-mini-2025-04-14"
+      }
+    },
+    "how_it_happened": {
+      "road": "split_money",
+      "reason": "the question contains \"and\"",
+      "question_understood": "What were 3M's net income and total revenue for FY2022? Report both figures separately. (in USD millions)",
+      "pieces": [
+        "What was 3M Company's net income for FY2022?",
+        "What was 3M Company's total revenue for FY2022?"
+      ],
+      "retry_attempted": true,
+      "retry_names_tried": [
+        "3M's",
+        "3M",
+        "3M's",
+        "3M"
+      ],
+      "several_versions_note": null,
+      "steps": [],
+      "checked_against_original_question": true,
+      "summary": "Split into 2 pieces because the question contains \"and\"."
+    }
+  },
+  "What was Activision Blizzard's net income for FY2019, and what was Best Buy's net income for FY2019? Report both figures separately. (in USD millions)": {
+    "question": "What was Activision Blizzard's net income for FY2019, and what was Best Buy's net income for FY2019? Report both figures separately. (in USD millions)",
+    "status": "answered",
+    "answer_text": "Activision Blizzard, Inc. net income (FY2019): $1,503 million USD\nBest Buy Co., Inc. net income (FY2019): $1,464 million USD",
+    "abstention_message": "",
+    "answers": [
+      {
+        "metric": "net income",
+        "value": "$1,503 million",
+        "unit": "USD"
+      },
+      {
+        "metric": "net income",
+        "value": "$1,464 million",
+        "unit": "USD"
+      }
+    ],
+    "citations": [
+      {
+        "proposition_id": "p_2fd9a9ba8fde",
+        "source_uri": "ACTIVISIONBLIZZARD_2019_10K",
+        "filing_type": "10-K",
+        "filing_date": "2019-12-31",
+        "page_index": 71,
+        "page_number": 72,
+        "evidence": "Activision Blizzard, Inc. had net income of $1,503 million for the year ended December 31, 2019."
+      },
+      {
+        "proposition_id": "p_5e2c058e2a48",
+        "source_uri": "BESTBUY_2019_10K",
+        "filing_type": "10-K",
+        "filing_date": "2019-02-02",
+        "page_index": 25,
+        "page_number": 26,
+        "evidence": "Best Buy Co., Inc. had net earnings from continuing operations of $1,464 million for the fiscal year 2019."
+      },
+      {
+        "proposition_id": "p_96f3f20d2de0",
+        "source_uri": "BESTBUY_2019_10K",
+        "filing_type": "10-K",
+        "filing_date": "2019-02-02",
+        "page_index": 52,
+        "page_number": 53,
+        "evidence": "Best Buy Co., Inc. had net earnings of $1,464 million for the fiscal year ended February 2, 2019."
+      },
+      {
+        "proposition_id": "p_e84210a47555",
+        "source_uri": "BESTBUY_2019_10K",
+        "filing_type": "10-K",
+        "filing_date": "2019-02-02",
+        "page_index": 53,
+        "page_number": 54,
+        "evidence": "Best Buy Co., Inc. had net earnings of $1,464 million for the fiscal year ended February 2, 2019."
+      },
+      {
+        "proposition_id": "p_579db9add320",
+        "source_uri": "BESTBUY_2019_10K",
+        "filing_type": "10-K",
+        "filing_date": "2019-02-02",
+        "page_index": 25,
+        "page_number": 26,
+        "evidence": "Best Buy Co., Inc. had net earnings including noncontrolling interests of $1,464 million for the fiscal year 2019."
+      },
+      {
+        "proposition_id": "p_f11971cfa9ae",
+        "source_uri": "BESTBUY_2019_10K",
+        "filing_type": "10-K",
+        "filing_date": "2019-02-02",
+        "page_index": 54,
+        "page_number": 55,
+        "evidence": "Best Buy Co., Inc. reported net earnings of $ 1,464 million for the fiscal year ended February 2, 2019."
+      },
+      {
+        "proposition_id": "p_6365dc4fcf98",
+        "source_uri": "BESTBUY_2019_10K",
+        "filing_type": "10-K",
+        "filing_date": "2019-02-02",
+        "page_index": 52,
+        "page_number": 53,
+        "evidence": "Best Buy Co., Inc. had net earnings from continuing operations of $1,464 million for the fiscal year ended February 2, 2019."
+      }
+    ],
+    "verification": {
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "Activision Blizzard, Inc. net income (FY2019): $1,503 million USD",
+          "is_numeric": true,
+          "verdict": "match"
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "Best Buy Co., Inc. net income (FY2019): $1,464 million USD",
+          "is_numeric": true,
+          "verdict": "match"
+        }
+      ],
+      "verified_count": 2,
+      "total_count": 2,
+      "score": 1.0
+    },
+    "confidence_score": 1.0,
+    "pipeline": {
+      "name": "c4_full",
+      "sub_query_count": 2,
+      "fact_count": 7,
+      "latency_ms": 12646,
+      "models": {
+        "query_splitter": "gpt-4.1-mini-2025-04-14",
+        "fff_rewriter": "gpt-4.1-mini-2025-04-14",
+        "generator": "gpt-4.1-mini-2025-04-14",
+        "cove_verification": "gpt-4.1-mini-2025-04-14"
+      }
+    },
+    "how_it_happened": {
+      "road": "split_money",
+      "reason": "the question contains \"and\"",
+      "question_understood": "What was Activision Blizzard's net income for FY2019, and what was Best Buy's net income for FY2019? Report both figures separately. (in USD millions)",
+      "pieces": [
+        "What was Activision Blizzard, Inc.'s net income for FY2019?",
+        "What was Best Buy Co., Inc.'s net income for FY2019?"
+      ],
+      "retry_attempted": true,
+      "retry_names_tried": [
+        "Activision Blizzard's",
+        "Activision Blizzard",
+        "Activision's",
+        "Activision",
+        "Best Buy's",
+        "Best Buy",
+        "Best's",
+        "Best"
+      ],
+      "several_versions_note": null,
+      "steps": [],
+      "checked_against_original_question": true,
+      "summary": "Split into 2 pieces because the question contains \"and\"."
+    }
+  },
+  "What were 3M's net income in FY2018 and FY2022? Report both figures separately. (in USD millions)": {
+    "question": "What were 3M's net income in FY2018 and FY2022? Report both figures separately. (in USD millions)",
+    "status": "answered",
+    "answer_text": "3M Company net income (FY2018): $5,349 million USD\n3M Company net income (FY2022): $5,777 million",
+    "abstention_message": "",
+    "answers": [
+      {
+        "metric": "net income",
+        "value": "$5,349 million",
+        "unit": "USD"
+      },
+      {
+        "metric": "net income",
+        "value": "$5,777 million",
+        "unit": ""
+      }
+    ],
+    "citations": [
+      {
+        "proposition_id": "p_cf52f131728a",
+        "source_uri": "3M_2018_10K",
+        "filing_type": "10-K",
+        "filing_date": "2018-12-31",
+        "page_index": 13,
+        "page_number": 14,
+        "evidence": "3M Company had net income attributable to 3M of $5,349 million for the year ended December 31, 2018."
+      },
+      {
+        "proposition_id": "p_832b5576fa16",
+        "source_uri": "3M_2022_10K",
+        "filing_type": "10-K",
+        "filing_date": "2022-12-31",
+        "page_index": 40,
+        "page_number": 41,
+        "evidence": "3M Company had net income attributable to 3M of $5,777 million for the year ended December 31, 2022."
+      }
+    ],
+    "verification": {
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "3M Company net income (FY2018): $5,349 million USD",
+          "is_numeric": true,
+          "verdict": "match"
+        },
+        {
+          "claim_id": "c_2",
+          "claim_text": "3M Company net income (FY2022): $5,777 million",
+          "is_numeric": true,
+          "verdict": "match"
+        }
+      ],
+      "verified_count": 2,
+      "total_count": 2,
+      "score": 1.0
+    },
+    "confidence_score": 1.0,
+    "pipeline": {
+      "name": "c4_full",
+      "sub_query_count": 2,
+      "fact_count": 2,
+      "latency_ms": 15002,
+      "models": {
+        "query_splitter": "gpt-4.1-mini-2025-04-14",
+        "fff_rewriter": "gpt-4.1-mini-2025-04-14",
+        "generator": "gpt-4.1-mini-2025-04-14",
+        "cove_verification": "gpt-4.1-mini-2025-04-14"
+      }
+    },
+    "how_it_happened": {
+      "road": "split_money",
+      "reason": "the question contains \"and\"",
+      "question_understood": "What were 3M's net income in FY2018 and FY2022? Report both figures separately. (in USD millions)",
+      "pieces": [
+        "What was 3M Company's net income for FY2018?",
+        "What was 3M Company's net income for FY2022?"
+      ],
+      "retry_attempted": true,
+      "retry_names_tried": [
+        "3M's",
+        "3M",
+        "3M's",
+        "3M"
+      ],
+      "several_versions_note": null,
+      "steps": [],
+      "checked_against_original_question": true,
+      "summary": "Split into 2 pieces because the question contains \"and\"."
+    }
+  },
+  "What was Apple's total revenue for FY2021?": {
+    "question": "What was Apple's total revenue for FY2021?",
+    "status": "abstained",
+    "answer_text": "Apple total revenue (FY2021): not provided.",
+    "abstention_message": "not supported by the available filings: What was Apple's total revenue for FY2021?",
+    "answers": [],
+    "citations": [],
+    "verification": {
+      "claims": [
+        {
+          "claim_id": "c_1",
+          "claim_text": "What was Apple's total revenue for FY2021?",
+          "is_numeric": true,
+          "verdict": "unsupported"
+        }
+      ],
+      "verified_count": 0,
+      "total_count": 1,
+      "score": 0.0
+    },
+    "confidence_score": 0.0,
+    "pipeline": {
+      "name": "c4_full",
+      "sub_query_count": 1,
+      "fact_count": 0,
+      "latency_ms": 1624,
+      "models": {
+        "query_splitter": "gpt-4.1-mini-2025-04-14",
+        "fff_rewriter": "gpt-4.1-mini-2025-04-14",
+        "generator": "gpt-4.1-mini-2025-04-14",
+        "cove_verification": "gpt-4.1-mini-2025-04-14"
+      }
+    },
+    "how_it_happened": {
+      "road": "straight",
+      "reason": "no split or step-dependency signal found",
+      "question_understood": "What was Apple's total revenue for FY2021?",
+      "pieces": [
+        "What was Apple's total revenue for FY2021?"
+      ],
+      "retry_attempted": false,
+      "retry_names_tried": [],
+      "several_versions_note": null,
+      "steps": [],
+      "checked_against_original_question": true,
+      "summary": "Answered straight: one plain question, no split needed."
+    }
+  }
+}

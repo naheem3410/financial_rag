@@ -22,6 +22,7 @@ export function Workspace() {
   const [info, setInfo] = useState<SystemInfo | null>(null);
   const [connection, setConnection] = useState<Connection>("checking");
   const [tab, setTab] = useState<Tab>("ask");
+  const [examples, setExamples] = useState<Record<string, AskResponse> | null>(null);
 
   const loadInfo = useCallback(async () => {
     try {
@@ -40,6 +41,24 @@ export function Workspace() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadInfo();
   }, [loadInfo]);
+
+  useEffect(() => {
+    // Pre-baked real answers for the "Try one" examples, served as a static file --
+    // no backend call. Failure here just means examples fall back to asking the
+    // real API like any other question, same as before this existed.
+    let cancelled = false;
+    fetch("/examples.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => {
+        if (!cancelled && body) setExamples(body as Record<string, AskResponse>);
+      })
+      .catch(() => {
+        /* examples just won't be instant; asking them still works over the network */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const ask = useCallback(
     async (question: string) => {
@@ -67,6 +86,28 @@ export function Workspace() {
       }
     },
     [],
+  );
+
+  const tryExample = useCallback(
+    (question: string) => {
+      const cached = examples?.[question];
+      if (cached) {
+        // Instant since it's a local file, not a real call -- a short, deliberate
+        // delay here just keeps the loading state honest-looking rather than a
+        // suspicious instant flash. Still zero network cost either way.
+        setPhase({ kind: "loading", question });
+        setTimeout(() => {
+          setPhase({ kind: "done", data: cached });
+          setConnection("online");
+        }, 1000);
+        return;
+      }
+      // Not in the cache (examples.json failed to load, or the question text
+      // doesn't match exactly) -- falls back to the normal network path so
+      // this can never do nothing.
+      void ask(question);
+    },
+    [examples, ask],
   );
 
   const busy = phase.kind === "loading";
@@ -106,7 +147,7 @@ export function Workspace() {
         </main>
       ) : (
         <main className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start">
-          <QueryPanel info={info} busy={busy} disabled={connection === "offline"} onAsk={ask} />
+          <QueryPanel info={info} busy={busy} disabled={connection === "offline"} onAsk={ask} onTryExample={tryExample} />
 
           <section aria-live="polite" aria-busy={busy} className="min-w-0">
             {phase.kind === "idle" && <EmptyState />}

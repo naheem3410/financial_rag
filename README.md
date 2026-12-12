@@ -1,5 +1,8 @@
 # HaqqAI — Financial RAG with Noun-Phrase Collision Elimination and Chain-of-Verification
 
+**Live site: [https://haqqai.duckdns.org/](https://haqqai.duckdns.org/)** — ask it a real question
+against the indexed filings, or open the Experiment Results tab to see the full evaluation.
+
 This is a question-answering system for financial filings (10-Ks, 10-Qs). You ask it a
 question about a company's numbers and it answers only from the actual indexed filings,
 with a citation back to the page it came from. If the filings don't support an answer,
